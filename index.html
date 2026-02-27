@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Abacus Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-slate-100 min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-3xl">
+        <!-- Header & Target Section -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-slate-800 mb-2">Abacus Challenge</h1>
+            <p class="text-slate-500 mb-4">Match the target number by adding beads to the rods.</p>
+
+            <div class="bg-blue-50 border-2 border-blue-200 rounded-lg py-4 px-6 inline-block">
+                <span class="text-sm uppercase tracking-widest text-blue-600 font-semibold">Target Number</span>
+                <div id="target-display" class="text-5xl font-mono font-black text-blue-700">00000</div>
+            </div>
+        </div>
+
+        <!-- Abacus Visualizer -->
+        <div
+            class="flex justify-between items-end gap-2 bg-amber-50 p-6 border-8 border-amber-800 rounded-xl mb-8 relative">
+            <!-- Rods will be injected here by JS -->
+            <div id="abacus-container" class="flex justify-between w-full h-64 items-end">
+                <!-- Template for one rod -->
+            </div>
+        </div>
+
+        <!-- Status & Results -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center border-t pt-6">
+            <div>
+                <span class="text-sm text-slate-500 uppercase font-bold">Current Value</span>
+                <div id="current-value" class="text-4xl font-mono font-bold text-slate-800">0</div>
+                <div id="status-message" class="mt-2 font-medium text-lg">Keep adjusting the beads.</div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <button onclick="resetGame()"
+                    class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition-colors shadow-lg active:transform active:scale-95">
+                    New Question
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
